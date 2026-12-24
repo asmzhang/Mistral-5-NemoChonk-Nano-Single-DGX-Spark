@@ -52,7 +52,7 @@ start() {
       -e M5_CYBER_DIRECTIONS=/opt/nemochonk/cyber_directions.safetensors)
   fi
   docker run -d --name "$NAME" --gpus all --init --stop-signal SIGINT --stop-timeout 30 \
-    --restart unless-stopped --network host --ulimit memlock=-1 \
+    --restart=no --network host --ulimit memlock=-1 \
     -e M5_MTP_DEPTH -e M5_MTP_SEQS -e M5_POWER_LIMIT_W -e M5_KV_TOKENS "${cyber[@]}" \
     -v "$MODEL_DIR:$MODEL_DIR:ro" \
     "$IMAGE" "$MODEL_DIR" /opt/nemochonk/mistral5_ops.cubin "$PORT" "$MAX_SEQ" "$SLOTS" >/dev/null
